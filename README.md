@@ -2,6 +2,8 @@
 
 獨立來源倉庫：<https://github.com/ythsc0529/neoncardweb>。
 
+正式官網：<https://neoncardweb.netlify.app/>。工作室：Up To you Studio／[隨便你工作室](https://uptoyouweb.netlify.app/)。
+
 漫畫風靜態官網，採原生 HTML/CSS/JavaScript，沒有套件安裝步驟、玩家登入、資料庫或遊戲執行程式。遊戲及啟動器仍在各自倉庫維護，本倉庫不變更它們的登入與更新機制。
 
 ## 本機開發與驗證
@@ -26,6 +28,14 @@ npm run dev
 `metadata.json` 僅供本機建置驗證，不部署到網站，也不提供檔案資訊／SHA-256 查詢頁。版本、檔案大小與下載網址由建置及本機預覽填入 HTML，不依賴前端取得 JSON。
 
 目前維護的是手動部署：一般 Git clone 沒有 exe，需要從官網下載目前安裝檔到 downloads/ 並核對 metadata 才能建置。`netlify.toml` **不代表已接上 Git 自動部署**；如未先安排下載檔的可信來源，不應啟用會因缺檔失敗的 Git CD。
+
+獨立 Netlify 專案為 `neoncardweb`（site ID `9787b30c-3ecc-4c08-8d7e-e013a8154b38`）。確認目前來源、安裝檔、測試與建置後，以明確的 site ID 部署：
+
+```powershell
+netlify deploy --prod --dir dist --site 9787b30c-3ecc-4c08-8d7e-e013a8154b38 --no-build
+```
+
+Windows 若需系統信任憑證，只對當次命令設定 `NODE_USE_SYSTEM_CA=1`，不關閉 TLS 驗證。首次發布與線上下載驗證見 [發布紀錄](docs/publication-2026-12-02.md)。
 
 Android 使用邀請名單制封閉測試：寄信申請 → 等待開發者確認加入帳號 → 以相同帳號加入測試 → Google Play 安裝。官網不自行收集或儲存申請資料，使用郵件 App 寄送。測試資格由開發者管理。
 
