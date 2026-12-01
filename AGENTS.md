@@ -1,6 +1,7 @@
 # 霓虹牌官方網站
 
 - 本倉庫唯一遠端為 https://github.com/ythsc0529/neoncardweb.git。官網不得提交至 neoncard 或 StudioLauncher。
+- 工作室英文名稱固定為「Up To you Studio」，工作室官網為 https://uptoyouweb.netlify.app/。不要改用中文音譯作為英文品牌名。
 - 本專案是獨立靜態官網，不包含遊戲執行程式、登入回傳頁、Firebase 設定或玩家資料。
 - 維持漫畫紙面、粗墨線、紅黃撞色及遊戲既有角色造型。所有裝置完整播放動態。
 - Android 為邀請名單制封閉測試。必須先寄信申請、等待開發者加入 Google 帳號，再以相同帳號加入測試及前往 Google Play。不可宣稱按連結就能取得資格。

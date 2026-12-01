@@ -7,3 +7,104 @@
 @media(max-width:360px){.hero,.section{padding-left:18px;padding-right:18px}.hero h1{font-size:11.7vw}.hero-actions{gap:15px;flex-wrap:wrap}.hero-actions .button{padding-inline:14px}.hero-actions .text-link{font-size:.7rem}.hero-meta{font-size:.55rem}.platform-badge{margin-left:0}.download-card-heading>div>span{font-size:.6rem}.download-card{padding:22px 17px}.character-card strong{font-size:1rem}.character-card small{font-size:.65rem}.news-row{gap:10px}.news-title{font-size:.875rem}}
 .hero-description,.feature-main p,.feature-small p,.character-dossier>p:not(.character-quote),.skill-note p,.chronicle-copy>p:not(.eyebrow),.download-card>p:not(.download-meta),.android-steps p,.faq-list details>p,dialog p{font-size:1rem}.email-link,.inline-link,.install-steps li,.button.small,.copy-email{font-size:.875rem}.character-type,.character-card small,.panel-label,.mini-kicker,.mode-tags span{font-size:.875rem}
 .download-heading h2 em{white-space:nowrap}@media(max-width:760px){.download-heading h2{font-size:clamp(2.2rem,10.6vw,3.5rem)}}
+
+/* Game introduction and browsable FAQ chapters. */
+.about-prologue {
+  display: grid;
+  grid-template-columns: .94fr 1.06fr;
+  gap: 50px;
+  padding: 0 0 40px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--ink);
+}
+.about-prologue .about-hook {
+  font-size: clamp(1.35rem, 2.15vw, 1.9rem);
+  line-height: 1.65;
+  font-weight: 900;
+  letter-spacing: -.035em;
+}
+.about-hook strong { color: #bc3525; }
+.about-prologue > div > p { font-size: 1rem; color: #48463f; }
+.about-prologue > div > p + p { margin-top: 14px; }
+.feature-main > p + p, .feature-small > p + p { margin-top: 15px; }
+.feature-main { display: flex; flex-direction: column; align-items: flex-start; }
+.feature-cast { position: relative; width: calc(100% + 66px); max-width: none; margin: auto -33px -10px; padding-top: 20px; }
+.feature-cast > img { width: 100%; }
+.feature-cast .feature-speech { top: 10px; right: 6%; bottom: auto; font-size: .875rem; padding: 10px 15px; }
+.play-directory {
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
+  gap: 45px;
+  border-block: 3px solid var(--ink);
+  margin-top: 44px;
+  padding: 34px 0;
+}
+.play-directory-heading .eyebrow { margin-bottom: 15px; }
+.play-directory-heading h3 { font-size: 1.85rem; line-height: 1.35; }
+.play-directory-heading > p:not(.eyebrow) { margin-top: 18px; font-size: 1rem; }
+.play-directory-heading .text-link { margin-top: 22px; }
+.play-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 27px 30px; }
+.play-modes article { border-top: 2px solid var(--ink); padding-top: 15px; }
+.mode-label { font: 800 .75rem/1.6 Arial, sans-serif; letter-spacing: .08em; color: #a72b1d; }
+.play-modes h4 { font-size: 1.05rem; font-weight: 900; line-height: 1.7; margin: 8px 0 10px; }
+.play-modes p { font-size: 1rem; color: #48463f; }
+.faq-copy { position: sticky; top: 30px; align-self: start; }
+.faq-copy > p:not(.eyebrow) { margin-top: 24px; font-size: 1rem; color: var(--muted); }
+.faq .faq-copy > p:last-child { font-size: 1rem; }
+.faq-index { display: grid; margin-top: 23px; }
+.faq-index a {
+  display: block;
+  border-bottom: 1px solid #17171744;
+  padding: 12px 0;
+  font-size: .94rem;
+  font-weight: 800;
+  text-decoration: none;
+  line-height: 1.6;
+}
+.faq-index a:hover { background: var(--yellow); }
+.faq .faq-list { border-top: 0; min-width: 0; }
+.faq-group { border-top: 3px solid var(--ink); margin-bottom: 36px; }
+.faq-group:last-child { margin-bottom: 0; }
+.faq-group h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  margin: 0;
+  font-size: 1.2rem;
+  letter-spacing: -.025em;
+  border-bottom: 1px solid var(--ink);
+}
+.faq-group h3 span { font: 700 .7rem/1.6 Arial, sans-serif; letter-spacing: .06em; color: var(--muted); flex-shrink: 0; }
+.faq-list .faq-group details > p { font-size: 1rem; }
+@media (max-width: 1100px) {
+  .about-prologue { gap: 32px; }
+  .play-directory { grid-template-columns: .65fr 1.35fr; gap: 30px; }
+  .play-modes { gap: 24px; }
+  .faq-group h3 { flex-wrap: wrap; gap: 5px 15px; }
+}
+@media (max-width: 760px) {
+  .about .mobile-break { display: initial; }
+  .about-prologue { grid-template-columns: 1fr; gap: 22px; padding-bottom: 27px; margin-bottom: 27px; }
+  .about-prologue .about-hook { font-size: 1.35rem; line-height: 1.75; }
+  .about-prologue .about-hook br { display: none; }
+  .feature-main > p + p, .feature-small > p + p { margin-top: 14px; }
+  .feature-cast { width: calc(100% + 50px); margin-inline: -25px; margin-bottom: -6px; }
+  .feature-cast .feature-speech { top: 0; bottom: auto; font-size: .75rem; padding: 7px 10px; }
+  .play-directory { grid-template-columns: 1fr; gap: 28px; margin-top: 30px; padding: 27px 0; }
+  .play-directory-heading h3 { font-size: 1.7rem; }
+  .play-directory-heading h3 br { display: none; }
+  .play-directory-heading .eyebrow { font-size: .7rem; }
+  .play-directory-heading > p:not(.eyebrow) { margin-top: 14px; }
+  .play-directory-heading .text-link { margin-top: 17px; }
+  .play-modes { grid-template-columns: 1fr; gap: 23px; }
+  .play-modes h4 { font-size: 1.1rem; margin-top: 7px; }
+  .faq-copy { position: static; }
+  .faq-copy h2 br { display: none; }
+  .faq-index { grid-template-columns: 1fr 1fr; gap: 0 15px; margin-top: 18px; }
+  .faq-index a { font-size: .875rem; }
+  .faq-group { margin-bottom: 28px; }
+  .faq-group h3 { font-size: 1.1rem; padding: 16px 0; }
+  .faq-group h3 span { font-size: .65rem; }
+}

@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5c842">
+  <meta name="theme-color" content="#202933">
   <title>霓虹牌 NeonCard｜怪咖集結，出牌開戰！</title>
-  <meta name="description" content="霓虹牌，由隨便你工作室打造的漫畫風策略卡牌遊戲。認識離譜角色、探索編年史，申請 Android 封閉測試，或下載 Windows 工作室啟動器。">
+  <meta name="description" content="科學家、詩人與手搖飲同桌開戰！霓虹牌是融合奇想角色、回合策略與漫畫劇情的卡牌遊戲。從抽到的角色打出你的戰術，挑戰人機、好友與排位對決。提供 Windows 啟動器及 Android 封閉測試申請。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
-  <meta property="og:title" content="霓虹牌｜這一手，有夠離譜。">
+  <meta property="og:title" content="霓虹牌 NeonCard｜怪咖集結，出牌開戰！">
   <meta property="og:description" content="科學家、詩人、手搖飲，竟然都能上場？怪咖集結，出牌開戰！">
   <meta property="og:image" content="/assets/cover.png">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/hero.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -20,26 +21,58 @@
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="霓虹牌首頁"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M4 7 27 2l8 32-23 6Z" fill="#ee533c" stroke="currentColor" stroke-width="3"/><path d="M10 6h24v32H10Z" fill="#f5c842" stroke="currentColor" stroke-width="3"/><path d="m16 23 7-10 6 10-7 9Z" fill="currentColor"/></svg><span>霓虹牌<small>NEONCARD</small></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span class="sr-only">開啟導覽選單</span></button>
-    <nav id="main-nav" aria-label="主要導覽"><a href="#about">這是什麼遊戲</a><a href="#characters">怪咖登場</a><a href="#news">工作室速報</a><a class="nav-download" href="#download">下載霓虹牌</a></nav>
+    <nav id="main-nav" aria-label="主要導覽"><a href="#about">這是什麼遊戲</a><a href="#characters">怪咖登場</a><a href="#news">工作室速報</a><a href="#faq">常見問題</a><a class="nav-download" href="#download">下載霓虹牌</a></nav>
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-meta"><span>隨便你工作室 PRESENTS</span><span>卡牌策略 × 漫畫大亂鬥</span></div>
-      <div class="hero-content">
-        <div class="hero-copy"><p class="eyebrow"><span class="tag red-tag">全員不按牌理出牌</span> NEONCARD</p><h1 id="hero-title">這一手，<br><em>有夠離譜。</em></h1><p class="hero-description">科學家、詩人、手搖飲，竟然都能上場？<br>把怪咖組成一隊，用你的戰術打破常識。</p><div class="hero-actions"><a class="button primary" href="#download">下載，換你出牌</a><a class="text-link" href="#about">先看看有多離譜<span class="tiny-card" aria-hidden="true">✦</span></a></div><p class="platform-note">Windows 啟動器下載 · Android 封閉測試申請</p></div>
-        <div class="hero-visual"><div class="hero-orbit" aria-hidden="true"></div><img class="hero-art" src="/assets/hero.svg" alt="抽卡員握牌居中，奧本海默與愛因斯坦從兩側漫畫卡牌登場" width="760" height="650" fetchpriority="high"><span class="speech hero-speech">這也能組一隊？！</span><span class="hero-stamp">常識<br>暫時離席</span><span class="art-caption">怪咖到齊，只差你。</span></div>
+    <section class="game-hero" id="top" aria-labelledby="hero-title">
+      <picture class="game-keyvisual">
+        <source media="(max-width: 760px)" srcset="/assets/battle-mobile.svg">
+        <img src="/assets/battle-desktop.svg" alt="夜色中的漫畫牌桌，奧本海默和愛因斯坦分立兩側握牌對峙，抽卡員坐鎮中央" width="1600" height="940" fetchpriority="high">
+      </picture>
+      <a class="game-studio" href="https://uptoyouweb.netlify.app/" target="_blank" rel="noopener noreferrer">Up To you Studio PRESENTS</a>
+      <div class="game-heading">
+        <p class="game-genre">雙人策略卡牌對戰</p>
+        <h1 class="game-title" id="hero-title">霓虹<span>牌</span></h1>
+        <p class="game-title-english">NEONCARD</p>
+        <p class="game-tagline">怪咖集結，出牌開戰。</p>
       </div>
-      <div class="hero-bottom"><span>一手怪牌，也能打出你的名場面。</span><a href="#about">往下翻一頁 <span aria-hidden="true">↓</span></a></div>
+      <span class="duel-caption duel-caption-left">計畫，已經開始。</span>
+      <span class="duel-caption duel-caption-right">先猜猜，我下一手？</span>
+      <div class="game-entry">
+        <p class="game-invitation">牌桌上的下一個位置，留給你。</p>
+        <div class="game-platforms">
+          <a class="game-platform game-platform-windows" href="#windows-panel"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m3 8 14-2v13H3Zm17-3 17-2v16H20ZM3 22h14v13L3 33Zm17 0h17v16l-17-2Z" fill="currentColor"/></svg><span><strong>Windows 下載</strong><small>工作室啟動器</small></span></a>
+          <a class="game-platform" href="#android-panel"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m12 9-4-6m20 6 4-6M5 23a15 15 0 0 1 30 0Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="18" r="2"/><circle cx="27" cy="18" r="2"/><path d="M5 28h30v9H5Z" fill="currentColor"/></svg><span><strong>Android 測試</strong><small>申請封閉測試資格</small></span></a>
+        </div>
+        <p class="game-test-note">Android 採帳號名單制，需先寄信申請並獲准。</p>
+      </div>
+      <a class="game-discover" href="#about">探索霓虹牌</a>
     </section>
 
-    <div class="ticker" aria-hidden="true"><div>怪咖集結 <span>✦</span> 出牌開戰 <span>✦</span> 認真對決 <span>✦</span> 拒絕無聊 <span>✦</span> 怪咖集結 <span>✦</span> 出牌開戰 <span>✦</span> 認真對決 <span>✦</span> 拒絕無聊 <span>✦</span></div></div>
+    <div class="game-intro-band" aria-label="遊戲模式"><span>人機對戰</span><span>一般匹配</span><span>競技排位</span><span>漫畫編年史</span></div>
 
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="section-heading"><div><p class="eyebrow">THE GAME / 不太正常的卡牌遊戲</p><h2 id="about-title">角色很鬧。<br class="mobile-break">對決很認真。</h2></div><p class="heading-aside">笑歸笑，這一回合<br>該出什麼，還是得想好。</p></div>
+      <div class="about-prologue">
+        <p class="about-hook">當科學家、詩人和一杯手搖飲<br>坐上同一張牌桌，<strong>常識只好先退場。</strong></p>
+        <div><p>歡迎來到霓虹牌，一款把奇想角色、回合策略與漫畫劇情放進同一個世界的卡牌遊戲。從抽到的角色選出首發，讀懂技能與被動，在進攻、蓄勢和撤退換人之間，打出屬於你的節奏。</p><p>開局那一手，可能讓你眼睛一亮，也可能讓你忍不住笑出來。接下來，就看你怎麼把這群怪咖帶到最後。</p></div>
+      </div>
       <div class="feature-spread">
-        <article class="feature-main ink-panel"><div class="panel-label">怪咖陣容，自由組合</div><h3>你的隊友，<br>可能是一杯茶。</h3><p>把意想不到的角色放進同一副牌組。<br>技能、被動與資源，碰撞出你的打法。</p><img src="/assets/lineup.svg" alt="李白、梅子綠茶和賈伯斯並肩登場" width="800" height="340" loading="lazy"><span class="speech feature-speech">別問，先喝。</span></article>
-        <div class="feature-side"><article class="feature-small yellow-panel"><span class="mini-kicker">每一步，都有得想</span><h3>出招？撤退？<br>現在換誰上？</h3><p>戰鬥區與備戰區互相配合，算準技能冷卻、資源和換人的時機。勝負，就藏在你的下一個決定。</p><div class="battle-diagram" aria-label="備戰區角色輪替進入戰鬥區"><span>備戰區</span><i aria-hidden="true">⇄</i><strong>戰鬥區</strong></div></article><article class="feature-small paper-panel"><span class="mini-kicker">今天，想怎麼開戰？</span><h3>練手感，或拚排名。</h3><p>人機對戰研究套路，一般匹配較量牌技，再到排位賽挑戰自己。想換個節奏，也能走進漫畫編年史。</p><div class="mode-tags"><span>人機對戰</span><span>一般匹配</span><span>競技排位</span><span>漫畫劇情</span></div></article></div>
+        <article class="feature-main ink-panel"><div class="panel-label">奇想角色，招招有戲</div><h3>你的隊友，<br>可能是一杯茶。</h3><p>李白的酒，可能傷到對手，也可能先傷到自己；賈伯斯忙著存蘋果，奧本海默則在推進他的計畫。每個名字背後，都藏著一套值得研究的能力。</p><p>讀懂手上的角色，讓技能、被動和資源彼此配合。當一手看似兜不攏的牌，真的被你打出漂亮的連動，那一刻才叫過癮。</p><div class="feature-cast"><img src="/assets/lineup.svg" alt="李白、梅子綠茶和賈伯斯並肩登場" width="800" height="340" loading="lazy"><span class="speech feature-speech">別問，先喝。</span></div></article>
+        <div class="feature-side">
+          <article class="feature-small yellow-panel"><span class="mini-kicker">每一步，都有得想</span><h3>出招？撤退？<br>現在換誰上？</h3><p>剛放完大招的王牌，該留在場上追擊，還是回備戰區等待冷卻？面對快要成形的攻勢，又該讓誰上來接招？</p><p>戰鬥區與備戰區，是你手上互相接應的兩條戰線。算準資源、技能和換人的時機，把這一回合的選擇，變成下一回合的優勢。</p><div class="battle-diagram" aria-label="備戰區角色輪替進入戰鬥區"><span>備戰區</span><i aria-hidden="true">⇄</i><strong>戰鬥區</strong></div></article>
+          <article class="feature-small paper-panel"><span class="mini-kicker">牌局，還有變數</span><h3>先別收牌。<br>你的下一手還沒出。</h3><p>有些角色靠資源慢慢成長，有些能召喚夥伴、改變形態，還有些會讓一次出手充滿變數。場上剩下多少血、技能還差幾回合，都可能影響你對局勢的判斷。</p><p>留住一個關鍵角色，等到一次出手機會，或乾脆換個人重新布局。研究那些意想不到的配合，讓每一局都多一個「原來還能這樣玩」。</p></article>
+        </div>
+      </div>
+      <div class="play-directory" aria-labelledby="play-directory-title">
+        <div class="play-directory-heading"><p class="eyebrow">PLAY YOUR WAY / 找到你的開戰方式</p><h3 id="play-directory-title">同一張牌桌，<br>四種開戰理由。</h3><p>想練一手、找朋友較量，<br>還是跟著怪咖去冒險？</p><a class="text-link" href="#download">選好平台，準備上場</a></div>
+        <div class="play-modes">
+          <article><span class="mode-label">LEARN &amp; PRACTICE</span><h4>從第一張牌，練到你的拿手好戲。</h4><p>可操作的新手教學帶你選牌、普攻、施放技能與撤退換人。熟悉後再挑戰不同難度的人機對戰，把剛想到的打法拿上牌桌試一試。</p></article>
+          <article><span class="mode-label">MATCH &amp; RANKED</span><h4>把研究好的那一手，拿去較量。</h4><p>進入一般匹配磨練判斷，或走進排位賽挑戰自己的表現。每一回合都在考驗你：是現在把優勢兌現，還是為下一次出手保留底牌？</p></article>
+          <article><span class="mode-label">PLAY WITH FRIENDS</span><h4>約好朋友，看看誰先喊「再一場」。</h4><p>建立房間、邀請好友，選擇對戰規則。讓熟悉的人見識你的怪招，也看看對方究竟藏了什麼角色。這次打完，下一局換誰先出牌？</p></article>
+          <article><span class="mode-label">COMIC CHRONICLES</span><h4>牌局之外，還有一群怪咖等你認識。</h4><p>翻進漫畫編年史，跟著角色走過奇怪的世界，在對白、分鏡與劇情戰鬥之間前進。看過他們的故事，再回到牌桌，熟悉的名字會多一點不同的味道。</p></article>
+        </div>
       </div>
     </section>
 
@@ -49,19 +82,54 @@
       <div class="character-dossier" aria-live="polite" aria-atomic="true"><span class="tag">怪咖觀察筆記</span><h3 id="character-name">奧本海默</h3><p class="character-quote" id="character-quote">「這不是拖延，是計畫。」</p><p id="character-description">每回合累積計畫值，透過技能取得護盾；當曼哈頓計畫逐步成形，對手就得重新思考下一步。</p><div class="skill-note"><span>招牌被動</span><strong id="character-skill">曼哈頓計畫</strong><p id="character-skill-description">每回合增加計畫值，達到條件後取得原子彈。</p></div><small class="editor-note">趣味台詞為官網角色介紹；實際技能以遊戲內說明為準。</small></div></div>
     </div></section>
 
-    <section class="section chronicle" aria-labelledby="chronicle-title"><div class="chronicle-art"><img src="/assets/chronicle.svg" alt="霓虹牌編年史的荒原中，奧本海默與愛因斯坦相遇" width="800" height="480" loading="lazy"><span class="chronicle-label">霓虹牌編年史</span><span class="speech chronicle-speech">等一下，這裡是哪裡？</span></div><div class="chronicle-copy"><p class="eyebrow">BEYOND THE BATTLE / 牌局之外</p><h2 id="chronicle-title">每張怪牌，<br>都有一段怪故事。</h2><p>當熟悉的名字被丟進陌生世界，<br>常識就成了第一個退場的角色。</p><p>翻進遊戲中的漫畫編年史，跟著角色穿越荒原、踏上旅程。在分格、對白與戰鬥之間，看看這群怪咖究竟能把事情搞多大。</p><a class="text-link" href="#download">把下一頁，留給遊戲裡的你 <span aria-hidden="true">✦</span></a></div></section>
+    <section class="section chronicle" aria-labelledby="chronicle-title">
+      <div class="chronicle-art"><img src="/assets/chronicle.svg" alt="霓虹牌編年史的荒原中，奧本海默與愛因斯坦相遇" width="800" height="480" loading="lazy"><span class="chronicle-label">霓虹牌編年史</span><span class="speech chronicle-speech">等一下，這裡是哪裡？</span></div>
+      <div class="chronicle-copy"><p class="eyebrow">BEYOND THE BATTLE / 牌局之外</p><h2 id="chronicle-title">每張怪牌，<br>都有一段怪故事。</h2><p>破碎程式碼荒原、手搖飲流域、至高數據塔。光是地名，就知道這趟旅程不太可能照常識發展。</p><p>在漫畫編年史裡，角色會爭執、結伴，也各自藏著盤算。翻開選章漫畫書，跟著連續分格往下讀，在部分片段選擇先看誰的視角，再走進接下來的劇情與戰鬥。</p><p>你在牌桌上看見的技能與名字，會在故事裡有另一種登場方式。至於這群怪咖最後能把事情搞多大——下一頁，留給遊戲裡的你。</p><a class="text-link" href="#download">帶著你的好奇心入局 <span aria-hidden="true">✦</span></a></div>
+    </section>
 
     <section class="section news" id="news" aria-labelledby="news-title"><div class="section-heading"><div><p class="eyebrow">STUDIO DISPATCH / 工作室速報</p><h2 id="news-title">新消息，剛出爐。</h2></div><span class="handwritten">開發中，也持續進化中。</span></div><div class="news-list"><button class="news-row" type="button" data-article="windows"><span class="news-date">2026.12.01</span><span class="tag yellow-tag">Windows</span><span class="news-title">工作室啟動器登場，準備在電腦上出牌。</span><span class="news-open">閱讀</span></button><button class="news-row" type="button" data-article="android"><span class="news-date">2026.12.01</span><span class="tag red-tag">測試招募</span><span class="news-title">Android 封閉測試，來當我們的出牌夥伴。</span><span class="news-open">閱讀</span></button><button class="news-row" type="button" data-article="comic"><span class="news-date">2026.12.01</span><span class="tag">開發筆記</span><span class="news-title">把故事畫進牌局，走進霓虹牌編年史。</span><span class="news-open">閱讀</span></button></div></section>
 
     <section class="download-section" id="download" aria-labelledby="download-title"><div class="section"><div class="download-heading"><p class="eyebrow">YOUR TURN / 換你上場</p><h2 id="download-title">牌桌就位。<br>現在，<em>只差你。</em></h2><p>選一個平台，開始你的離譜名場面。</p></div><div class="download-grid">
-      <article class="download-card windows-card"><div class="download-card-heading"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m3 8 14-2v13H3Zm17-3 17-2v16H20ZM3 22h14v13L3 33Zm17 0h17v16l-17-2Z" fill="currentColor"/></svg><div><h3>Windows</h3><span>透過隨便你工作室啟動器遊玩</span></div><span class="platform-badge">電腦版</span></div><p>裝好啟動器，登入 Google 帳號，<br>在遊戲庫找到霓虹牌，就能下載開戰。</p><a class="button primary download-button" id="windows-download" href="/downloads/SuibianStudio-Setup-0.1.1.exe" download>下載 Windows 啟動器</a><p class="download-meta">v<span data-launcher-version>0.1.1</span> · Windows x64 · <span data-launcher-size>97.90 MiB</span></p><ol class="install-steps"><li>安裝工作室啟動器</li><li>使用 Google 帳號登入</li><li>在遊戲庫下載「霓虹牌」</li></ol><details class="download-details"><summary>下載與安裝須知</summary><p>下載的是啟動器安裝程式，遊戲內容會在啟動器內另外下載。安裝與遊玩需要網路連線。</p><p>目前為未簽署 Windows 程式碼憑證的測試版，Windows 可能顯示發行者未驗證提示。請先核對下載來源及檔案雜湊，再決定是否安裝。</p><a href="/downloads/metadata.json" target="_blank" rel="noopener">查看檔案資訊與 SHA-256</a></details></article>
-      <article class="download-card android-card"><div class="download-card-heading"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m12 9-4-6m20 6 4-6M5 23a15 15 0 0 1 30 0Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="18" r="2"/><circle cx="27" cy="18" r="2"/><path d="M5 28h30v9H5Z" fill="currentColor"/></svg><div><h3>Android</h3><span>Google Play 封閉測試</span></div><span class="platform-badge red-tag">需先申請</span></div><p>目前採 Google 帳號名單制。<br>先讓我們把你加入名單，再到商店安裝。</p><ol class="android-steps"><li><div><strong>寄信申請資格</strong><p>提供你在 Google Play 使用的 Google 帳號信箱，等待開發者確認已加入名單。</p><a class="email-link" id="application-email" href="mailto:hsc0529.myself.tw@gmail.com?subject=%E9%9C%93%E8%99%B9%E7%89%8C%20Android%20%E6%B8%AC%E8%A9%A6%E7%94%B3%E8%AB%8B">hsc0529.myself.tw@gmail.com</a><div class="email-actions"><a class="button small" id="apply-button" href="mailto:hsc0529.myself.tw@gmail.com?subject=%E9%9C%93%E8%99%B9%E7%89%8C%20Android%20%E6%B8%AC%E8%A9%A6%E7%94%B3%E8%AB%8B">寄信申請</a><button class="copy-email" type="button">複製信箱</button></div><span class="copy-status" role="status"></span></div></li><li><div><strong>獲准後，加入測試</strong><p>使用已被加入名單的同一個 Google 帳號開啟連結。未獲准的帳號無法直接加入。</p><a class="inline-link" id="testing-link" href="https://play.google.com/apps/testing/app.netlify.uptocard.twa" target="_blank" rel="noopener noreferrer">開啟 Google Play 測試頁</a></div></li><li><div><strong>前往商店安裝</strong><p>完成加入測試後，在 Google Play 下載霓虹牌。</p><a class="button small store-button" id="play-link" href="https://play.google.com/store/apps/details?id=app.netlify.uptocard.twa" target="_blank" rel="noopener noreferrer">前往 Google Play</a></div></li></ol></article>
+      <article class="download-card windows-card" id="windows-panel"><div class="download-card-heading"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m3 8 14-2v13H3Zm17-3 17-2v16H20ZM3 22h14v13L3 33Zm17 0h17v16l-17-2Z" fill="currentColor"/></svg><div><h3>Windows</h3><span>透過隨便你工作室啟動器遊玩</span></div><span class="platform-badge">電腦版</span></div><p>裝好啟動器，登入 Google 帳號，<br>在遊戲庫找到霓虹牌，就能下載開戰。</p><a class="button primary download-button" id="windows-download" href="/downloads/SuibianStudio-Setup-0.1.1.exe" download>下載 Windows 啟動器</a><p class="download-meta">v<span data-launcher-version>0.1.1</span> · Windows x64 · <span data-launcher-size>97.90 MiB</span></p><ol class="install-steps"><li>安裝工作室啟動器</li><li>使用 Google 帳號登入</li><li>在遊戲庫下載「霓虹牌」</li></ol><details class="download-details"><summary>下載與安裝須知</summary><p>下載的是啟動器安裝程式，遊戲內容會在啟動器內另外下載。安裝與遊玩需要網路連線。</p><p>目前為未簽署 Windows 程式碼憑證的測試版，Windows 可能顯示發行者未驗證提示。請先核對下載來源及檔案雜湊，再決定是否安裝。</p><a href="/downloads/metadata.json" target="_blank" rel="noopener">查看檔案資訊與 SHA-256</a></details></article>
+      <article class="download-card android-card" id="android-panel"><div class="download-card-heading"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m12 9-4-6m20 6 4-6M5 23a15 15 0 0 1 30 0Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="18" r="2"/><circle cx="27" cy="18" r="2"/><path d="M5 28h30v9H5Z" fill="currentColor"/></svg><div><h3>Android</h3><span>Google Play 封閉測試</span></div><span class="platform-badge red-tag">需先申請</span></div><p>目前採 Google 帳號名單制。<br>先讓我們把你加入名單，再到商店安裝。</p><ol class="android-steps"><li><div><strong>寄信申請資格</strong><p>提供你在 Google Play 使用的 Google 帳號信箱，等待開發者確認已加入名單。</p><a class="email-link" id="application-email" href="mailto:hsc0529.myself.tw@gmail.com?subject=%E9%9C%93%E8%99%B9%E7%89%8C%20Android%20%E6%B8%AC%E8%A9%A6%E7%94%B3%E8%AB%8B">hsc0529.myself.tw@gmail.com</a><div class="email-actions"><a class="button small" id="apply-button" href="mailto:hsc0529.myself.tw@gmail.com?subject=%E9%9C%93%E8%99%B9%E7%89%8C%20Android%20%E6%B8%AC%E8%A9%A6%E7%94%B3%E8%AB%8B">寄信申請</a><button class="copy-email" type="button">複製信箱</button></div><span class="copy-status" role="status"></span></div></li><li><div><strong>獲准後，加入測試</strong><p>使用已被加入名單的同一個 Google 帳號開啟連結。未獲准的帳號無法直接加入。</p><a class="inline-link" id="testing-link" href="https://play.google.com/apps/testing/app.netlify.uptocard.twa" target="_blank" rel="noopener noreferrer">開啟 Google Play 測試頁</a></div></li><li><div><strong>前往商店安裝</strong><p>完成加入測試後，在 Google Play 下載霓虹牌。</p><a class="button small store-button" id="play-link" href="https://play.google.com/store/apps/details?id=app.netlify.uptocard.twa" target="_blank" rel="noopener noreferrer">前往 Google Play</a></div></li></ol></article>
     </div></div></section>
 
-    <section class="section faq" aria-labelledby="faq-title"><div><p class="eyebrow">BEFORE YOU PLAY / 開戰前先看</p><h2 id="faq-title">你可能<br>想問的事。</h2><p>還有其他問題？<br><a href="mailto:hsc0529.myself.tw@gmail.com">寫信給隨便你工作室</a></p></div><div class="faq-list"><details><summary>為什麼 Android 測試頁打不開，或顯示無法加入？</summary><p>目前是名單制封閉測試。請先寄信提供 Google Play 使用的帳號，等待開發者確認加入名單，再以該帳號開啟測試頁。手機有多個 Google 帳號時，也請檢查測試頁與 Play 商店使用的是同一帳號。</p></details><details><summary>寄信後就可以馬上下載嗎？</summary><p>需要先由開發者把你的 Google 帳號加入名單。收到確認後，再依序加入測試、前往 Google Play 安裝。申請不會自動取得資格。</p></details><details><summary>Windows 下載的是遊戲，還是啟動器？</summary><p>下載的是「隨便你工作室」啟動器。安裝後先使用 Google 帳號登入，再從遊戲庫下載霓虹牌。後續的遊戲內容更新也會在啟動器內處理。</p></details><details><summary>不熟卡牌遊戲，也能開始玩嗎？</summary><p>可以先透過人機對戰熟悉角色、技能與戰鬥區／備戰區的切換，研究喜歡的打法後，再挑戰一般匹配或排位賽。</p></details><details><summary>測試時遇到問題，要怎麼回報？</summary><p>請寄信至 <a href="mailto:hsc0529.myself.tw@gmail.com">hsc0529.myself.tw@gmail.com</a>，提供平台、遊戲或啟動器版本、問題發生步驟，並盡可能附上畫面。不要寄送帳號密碼或驗證碼。</p></details></div></section>
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq-copy"><p class="eyebrow">BEFORE YOU PLAY / 開戰前先看</p><h2 id="faq-title">開戰前，<br>先解惑。</h2><p>從第一場怎麼玩，到下載、<br>登入與測試申請，先找你想問的。</p><nav class="faq-index" aria-label="常見問題分類"><a href="#faq-gameplay">先認識玩法</a><a href="#faq-account">平台與帳號</a><a href="#faq-android">Android 封閉測試</a><a href="#faq-windows">Windows 與問題回報</a></nav><p>還有其他問題？<br><a href="mailto:hsc0529.myself.tw@gmail.com">寫信給 Up To you Studio</a></p></div>
+      <div class="faq-list">
+        <section class="faq-group" id="faq-gameplay" aria-labelledby="faq-gameplay-title"><h3 id="faq-gameplay-title">先認識玩法 <span>THE GAME</span></h3>
+          <details><summary>霓虹牌是一款怎樣的遊戲？</summary><p>霓虹牌是一款回合制卡牌對戰遊戲。你會操作各具技能與被動的角色，在戰鬥區與備戰區之間調度，透過普攻、技能、資源運用和換人時機爭取勝利。當一方已經沒有能繼續上場的角色，牌局就會分出結果。</p></details>
+          <details><summary>沒玩過卡牌遊戲，也能開始嗎？</summary><p>可以。遊戲有可操作的新手教學，會帶你完成選牌、普攻、使用技能與撤退換人，再親手打完一場練習賽。熟悉基本操作後，也能透過不同難度的人機對戰慢慢研究角色，不用一開始就記住所有技能。</p></details>
+          <details><summary>抽到什麼角色，會不會就決定輸贏？</summary><p>抽牌與部分技能帶有隨機性，也讓每一局出現不同變數。你仍需要判斷首發、技能冷卻、角色資源，以及何時撤退換人。先讀懂這一手的能力，再找出彼此能接應的地方，是霓虹牌很值得研究的樂趣。</p></details>
+          <details><summary>喜歡劇情、不急著打排位，也適合玩嗎？</summary><p>適合。你可以先玩教學與人機對戰，或走進漫畫編年史，在故事分鏡與劇情戰鬥之間認識這些角色。想較量牌技時，再選擇一般匹配、好友對戰或排位賽，照自己的節奏探索。</p></details>
+          <details><summary>可以約朋友一起對戰嗎？</summary><p>遊戲提供好友對戰，可以建立房間、邀請好友並選擇對戰規則。想試一個新點子，或和熟悉的人較量一手，都能從遊戲大廳的「好友對戰」開始。</p></details>
+        </section>
+        <section class="faq-group" id="faq-account" aria-labelledby="faq-account-title"><h3 id="faq-account-title">平台與帳號 <span>GET READY</span></h3>
+          <details><summary>目前可以在哪些平台下載？</summary><p>官網目前提供 <a href="#windows-panel">Windows x64 工作室啟動器</a>下載，以及 <a href="#android-panel">Android 的 Google Play 封閉測試</a>申請入口。Android 需要先取得測試資格；其他平台目前尚未在這裡提供下載。</p></details>
+          <details><summary>開始玩之前，需要準備什麼帳號？</summary><p>請準備你的 Google 帳號。遊戲使用 Google 登入，Windows 玩家會先在工作室啟動器完成登入。Android 測試申請則請提供你在 Google Play 實際使用的帳號信箱，獲准後也要以該帳號加入測試與安裝。</p></details>
+          <details><summary>遊玩需要網路連線嗎？</summary><p>目前請在連網環境下遊玩。Google 登入、遊戲下載與更新、雲端資料、好友及連線對戰都需要網路。即使先玩人機對戰，也請在連網環境完成登入與必要資料載入。</p></details>
+          <details><summary>換裝置或重新安裝之前，要注意什麼？</summary><p>先確認自己使用的 Google 帳號，並保留遊戲暱稱及 UID，方便需要時核對與回報。部分資料會保留在裝置上；尚未確認存檔狀態前，請先不要清除 App、瀏覽器或啟動器資料。若發現進度與預期不同，先聯絡工作室協助查明。</p></details>
+          <details><summary>在哪裡查看隱私政策或申請刪除帳號？</summary><p>可從遊戲設定中的「隱私權政策與刪除帳號」查看說明，也可直接閱讀<a href="https://uptocard.netlify.app/privacy.html#deletion" target="_blank" rel="noopener noreferrer">遊戲隱私權政策的帳號刪除章節</a>。資料處理內容、申請方式與聯絡窗口都列在政策內。</p></details>
+        </section>
+        <section class="faq-group" id="faq-android" aria-labelledby="faq-android-title"><h3 id="faq-android-title">Android 封閉測試 <span>JOIN THE TEST</span></h3>
+          <details><summary>我要怎麼申請 Android 測試資格？</summary><p>寄信至 <a href="mailto:hsc0529.myself.tw@gmail.com?subject=%E9%9C%93%E8%99%B9%E7%89%8C%20Android%20%E6%B8%AC%E8%A9%A6%E7%94%B3%E8%AB%8B">hsc0529.myself.tw@gmail.com</a>，主旨寫「霓虹牌 Android 測試申請」，並提供 Google Play 使用的 Google 帳號信箱。等待開發者確認已加入名單，再依序開啟測試頁、加入測試、前往商店安裝。</p></details>
+          <details><summary>申請信裡需要提供哪些資料？</summary><p>請提供你要用來安裝遊戲的 Google Play 帳號信箱，也可以附上裝置型號，方便測試時溝通。寄件信箱若和 Play 帳號不同，請在信中寫清楚要加入名單的帳號。申請不需要提供密碼、驗證碼或登入權杖。</p></details>
+          <details><summary>寄信或點開測試連結，就可以馬上下載嗎？</summary><p>需要先由開發者把你的 Google 帳號加入測試名單。申請信與測試連結都不會自動授予資格；請留意申請信箱的回覆，等收到已加入名單的確認，再以同一帳號加入測試。</p></details>
+          <details><summary>測試頁打不開，或商店顯示無法安裝，怎麼辦？</summary><p>先確認開發者已回覆你取得資格，再檢查瀏覽器的測試頁與 Google Play 商店是否使用同一個獲准帳號。手機有多個 Google 帳號時尤其容易選錯。若已確認加入名單仍無法安裝，請寄信附上裝置型號與錯誤畫面，讓工作室協助查看。</p></details>
+          <details><summary>Android 版之後要從哪裡更新？</summary><p>透過 Google Play 取得更新，並繼續使用獲准測試的同一個帳號。可安裝的版本依測試軌道實際推出情況為準；若遊戲提示更新但商店尚未出現新版，請確認帳號與測試資格，仍有問題時再寄信回報。</p></details>
+        </section>
+        <section class="faq-group" id="faq-windows" aria-labelledby="faq-windows-title"><h3 id="faq-windows-title">Windows 與問題回報 <span>INSTALL &amp; SUPPORT</span></h3>
+          <details><summary>Windows 下載的是遊戲，還是啟動器？</summary><p>下載的是「隨便你工作室」啟動器安裝程式，安裝檔本身不包含完整遊戲。裝好後使用 Google 帳號登入，再從遊戲庫選擇霓虹牌下載；安裝與下載過程都需要網路連線。</p></details>
+          <details><summary>Windows 提示發行者未驗證，代表什麼？</summary><p>目前提供的啟動器測試版尚未簽署 Windows 程式碼憑證，因此可能出現發行者未驗證提示。你可以先在下載區核對版本、檔案大小與 SHA-256；如果對檔案來源或提示內容不確定，請先聯絡工作室確認，再決定是否安裝。</p></details>
+          <details><summary>Windows 的遊戲內容要怎麼更新？</summary><p>霓虹牌的下載與內容更新由工作室啟動器管理。有更新時，依啟動器顯示的操作下載，並在關閉遊戲後套用。請從啟動器管理遊戲內容，避免自行覆寫正在使用的遊戲檔案。</p></details>
+          <details><summary>啟動器登入沒有完成，或下載卡住，怎麼辦？</summary><p>先確認網路連線，並保留畫面上的錯誤訊息。登入時請從啟動器重新發起，使用新開啟的瀏覽器登入頁；如果瀏覽器詢問本機網路存取權限，這是將登入結果傳回啟動器所需的連線。若仍未完成，或下載持續失敗，請附上發生步驟與錯誤畫面回報。</p></details>
+          <details><summary>想回報問題、分享打法或提供建議，要寄什麼？</summary><p>歡迎寫信至 <a href="mailto:hsc0529.myself.tw@gmail.com">hsc0529.myself.tw@gmail.com</a>。回報問題時，請附上平台、遊戲或啟動器版本、發生步驟、預期結果與實際畫面，能附截圖或錄影更方便查明。角色心得與玩法建議也很歡迎；請勿寄送密碼、驗證碼或登入權杖。</p></details>
+        </section>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-main"><a class="wordmark footer-wordmark" href="#top"><span>霓虹牌<small>NEONCARD</small></span></a><p>認真做遊戲。<br>至於角色，隨便他們。</p><a class="studio-signature" href="mailto:hsc0529.myself.tw@gmail.com"><img src="/assets/studio.png" alt="隨便你工作室 Logo" width="56" height="56" loading="lazy"><span>隨便你工作室<small>SUIBIAN STUDIO</small></span></a></div><div class="footer-bottom"><span>© 2026 隨便你工作室 · 霓虹牌 NeonCard</span><div><a href="https://uptocard.netlify.app/privacy.html" target="_blank" rel="noopener noreferrer">遊戲隱私權政策</a><a href="mailto:hsc0529.myself.tw@gmail.com">聯絡我們</a><a href="#top">回到頁首</a></div></div></footer>
+  <footer class="site-footer"><div class="footer-main"><a class="wordmark footer-wordmark" href="#top"><span>霓虹牌<small>NEONCARD</small></span></a><p>認真做遊戲。<br>至於角色，隨便他們。</p><a class="studio-signature" href="https://uptoyouweb.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="/assets/studio.png" alt="隨便你工作室 Logo" width="56" height="56" loading="lazy"><span>隨便你工作室<small>Up To you Studio</small></span></a></div><div class="footer-bottom"><span>© 2026 隨便你工作室 · 霓虹牌 NeonCard</span><div><a href="https://uptocard.netlify.app/privacy.html" target="_blank" rel="noopener noreferrer">遊戲隱私權政策</a><a href="mailto:hsc0529.myself.tw@gmail.com">聯絡我們</a><a href="#top">回到頁首</a></div></div></footer>
   <dialog id="news-dialog" aria-labelledby="news-dialog-title"><div class="dialog-top"><span class="tag yellow-tag">工作室速報</span><button class="dialog-close" type="button" aria-label="關閉公告">✕</button></div><p class="eyebrow" id="news-dialog-date"></p><h2 id="news-dialog-title"></h2><div id="news-dialog-body"></div><a class="button primary" href="#download" id="news-dialog-download">前往下載專區</a></dialog>
 </body>
 </html>

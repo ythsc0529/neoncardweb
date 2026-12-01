@@ -9,7 +9,7 @@ const { metadata, file } = verifyDownload();
 if (path.dirname(output) !== root || path.basename(output) !== 'dist') throw new Error('Unsafe build directory');
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(path.join(output, 'downloads'), { recursive: true });
-for (const filename of ['index.html', 'styles.css', 'app.js', '_headers', 'robots.txt', '404.html']) fs.copyFileSync(path.join(root, filename), path.join(output, filename));
+for (const filename of ['index.html', 'styles.css', 'hero.css', 'app.js', '_headers', 'robots.txt', '404.html']) fs.copyFileSync(path.join(root, filename), path.join(output, filename));
 fs.cpSync(path.join(root, 'assets'), path.join(output, 'assets'), { recursive: true });
 fs.copyFileSync(file, path.join(output, 'downloads', metadata.filename));
 fs.copyFileSync(path.join(root, 'downloads/metadata.json'), path.join(output, 'downloads/metadata.json'));

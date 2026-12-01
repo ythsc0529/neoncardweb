@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const { metadata } = require('../scripts/downloads.cjs').verifyDownload();
-const allowedRoot = new Set(['index.html', 'styles.css', 'app.js', 'robots.txt', '404.html']);
+const allowedRoot = new Set(['index.html', 'styles.css', 'hero.css', 'app.js', 'robots.txt', '404.html']);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json; charset=utf-8', '.exe': 'application/octet-stream', '.txt': 'text/plain; charset=utf-8' };
 function mobilePreview() {
   return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>霓虹牌官網 · 390px 手機預覽</title><style>body{margin:0;background:#ddd8cf;font:14px system-ui;color:#171717}header{padding:12px;text-align:center}iframe{display:block;margin:0 auto;border:0;width:390px;max-width:100%;height:calc(100dvh - 43px);background:#fffdf7}</style></head><body><header>霓虹牌官網 · 390px 手機預覽</header><iframe title="官網手機版" src="/index.html"></iframe></body></html>';
