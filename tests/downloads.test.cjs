@@ -7,7 +7,7 @@ const os = require('node:os');
 const http = require('node:http');
 const { createHash } = require('node:crypto');
 const { verifyDownload } = require('../scripts/downloads.cjs');
-test('launcher size, executable signature and SHA-256 match the public metadata', () => {
+test('launcher size, executable signature and SHA-256 match release metadata', () => {
   const { metadata } = verifyDownload();
   assert.equal(metadata.version, '0.1.1');
   assert.equal(metadata.signed, false);
@@ -27,6 +27,10 @@ test('download HTTP response, ranges, and private source boundaries work', async
   t.after(() => { server.closeAllConnections(); return new Promise(resolve => server.close(resolve)); });
   const base = `http://127.0.0.1:${server.address().port}`;
   const { metadata } = verifyDownload();
+  const html = await (await fetch(base + '/')).text();
+  assert.ok(html.includes(`href="/downloads/${metadata.filename}"`));
+  assert.ok(html.includes(`<span data-launcher-version>${metadata.version}</span>`));
+  assert.ok(!html.includes('/downloads/metadata.json'));
   const response = await fetch(`${base}/downloads/${metadata.filename}`);
   assert.equal(response.status, 200);
   assert.match(response.headers.get('content-disposition'), /attachment/);
@@ -36,5 +40,5 @@ test('download HTTP response, ranges, and private source boundaries work', async
   assert.equal(range.status, 206);
   assert.equal(Buffer.from(await range.arrayBuffer()).toString(), 'MZ');
   assert.equal((await fetch(`${base}/downloads/${metadata.filename}`, { headers: { Range: 'bytes=999999999-' } })).status, 416);
-  for (const name of ['/AGENTS.md', '/.git/config', '/scripts/build.cjs', '/AI_GUIDE.md', '/downloads/unknown.exe']) assert.equal((await fetch(base + name)).status, 404);
+  for (const name of ['/AGENTS.md', '/.git/config', '/scripts/build.cjs', '/AI_GUIDE.md', '/downloads/metadata.json', '/downloads/unknown.exe']) assert.equal((await fetch(base + name)).status, 404);
 });

@@ -33,7 +33,7 @@ document.querySelectorAll('[data-character]').forEach(button => {
 });
 
 const articles = {
-  windows: { title: '工作室啟動器登場，準備在電腦上出牌。', paragraphs: ['Windows 玩家可以透過「隨便你工作室」啟動器下載霓虹牌。安裝啟動器後，先使用 Google 帳號登入，再到遊戲庫選擇霓虹牌並下載。', '啟動器負責管理遊戲下載與內容更新。官網提供的是 Windows x64 啟動器安裝程式，遊戲內容會在啟動器內另外下載。', '目前提供 v0.1.1 測試版安裝檔。安裝前可在下載區查看檔案資訊、SHA-256 與安裝須知。'] },
+  windows: { title: '工作室啟動器登場，準備在電腦上出牌。', paragraphs: ['Windows 玩家可以透過「隨便你工作室」啟動器下載霓虹牌。安裝啟動器後，先使用 Google 帳號登入，再到遊戲庫選擇霓虹牌並下載。', '啟動器負責管理遊戲下載與內容更新。官網提供的是 Windows x64 啟動器安裝程式，遊戲內容會在啟動器內另外下載。', '目前提供 v0.1.1 測試版安裝檔。安裝前可在下載區查看版本、檔案大小與安裝須知。'] },
   android: { title: 'Android 封閉測試，來當我們的出牌夥伴。', paragraphs: ['霓虹牌 Android 版目前採 Google 帳號名單制封閉測試。請先寄信至 hsc0529.myself.tw@gmail.com，提供你在 Google Play 使用的帳號信箱。', '開發者確認已加入名單後，請使用同一個帳號開啟測試頁、加入測試，再前往 Google Play 安裝。點擊測試連結本身不會自動取得資格。', '如果看不到測試頁或商店下載入口，請確認瀏覽器與 Play 商店目前使用的是獲准的同一帳號。測試時遇到問題，也歡迎寄信回報。'] },
   comic: { title: '把故事畫進牌局，走進霓虹牌編年史。', paragraphs: ['霓虹牌編年史以原創簡筆漫畫呈現角色旅程。熟悉的名字、意想不到的相遇，以及不按常識發展的事件，都藏在遊戲的故事裡。', '內頁可以自然往下閱讀，在角色對白、跨幅場景與戰鬥之間推進旅程。部分片段可選擇先看哪一個視角，最後再回到共同主線。', '官網先保留故事的懸念。下載遊戲後，從「踏入編年史」開始，把下一頁交給這群怪咖。'] }
 };
@@ -50,10 +50,3 @@ document.querySelector('.dialog-close').addEventListener('click', () => newsDial
 document.querySelector('#news-dialog-download').addEventListener('click', () => newsDialog.close());
 newsDialog.addEventListener('click', event => { const bounds = newsDialog.getBoundingClientRect(); if (event.target === newsDialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) newsDialog.close(); });
 newsDialog.addEventListener('close', () => { if (lastNewsButton) lastNewsButton.focus({ preventScroll: true }); });
-
-fetch('/downloads/metadata.json').then(response => { if (!response.ok) throw new Error('metadata'); return response.json(); }).then(metadata => {
-  if (!/^SuibianStudio-Setup-[\d.]+\.exe$/.test(metadata.filename) || !/^[\d.]+$/.test(metadata.version) || !Number.isSafeInteger(metadata.size) || metadata.size <= 0) return;
-  document.querySelector('#windows-download').href = `/downloads/${metadata.filename}`;
-  document.querySelector('[data-launcher-version]').textContent = metadata.version;
-  document.querySelector('[data-launcher-size]').textContent = `${(metadata.size / 1024 / 1024).toFixed(2)} MiB`;
-}).catch(() => { /* The verified release link and size remain available without JS metadata. */ });

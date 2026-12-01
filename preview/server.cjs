@@ -3,7 +3,8 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const { metadata } = require('../scripts/downloads.cjs').verifyDownload();
+const { verifyDownload, renderDownloadInfo } = require('../scripts/downloads.cjs');
+const { metadata } = verifyDownload();
 const allowedRoot = new Set(['index.html', 'styles.css', 'hero.css', 'app.js', 'robots.txt', '404.html']);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json; charset=utf-8', '.exe': 'application/octet-stream', '.txt': 'text/plain; charset=utf-8' };
 function mobilePreview() {
@@ -17,10 +18,16 @@ function handler(req, res) {
   try { name = decodeURIComponent(url.pathname).replace(/^\//, ''); } catch { res.writeHead(400); res.end(); return; }
   if (name === '' || name === 'preview/index.html') name = 'index.html';
   const isAsset = /^assets\/[a-z0-9-]+\.(svg|png)$/.test(name);
-  const isDownload = name === 'downloads/metadata.json' || name === `downloads/${metadata.filename}`;
+  const isDownload = name === `downloads/${metadata.filename}`;
   if (!allowedRoot.has(name) && !isAsset && !isDownload) { res.writeHead(404); res.end('找不到頁面'); return; }
   const target = path.resolve(root, name);
   if (!target.startsWith(root + path.sep) || !fs.existsSync(target)) { res.writeHead(404); res.end(); return; }
+  if (name === 'index.html') {
+    const html = Buffer.from(renderDownloadInfo(fs.readFileSync(target, 'utf8'), metadata));
+    res.writeHead(200, { 'Content-Type': types['.html'], 'Cache-Control': 'no-store', 'Content-Length': html.length });
+    res.end(req.method === 'HEAD' ? undefined : html);
+    return;
+  }
   const size = fs.statSync(target).size;
   const headers = { 'Content-Type': types[path.extname(target)] || 'application/octet-stream', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Accept-Ranges': 'bytes' };
   if (path.extname(target) === '.exe') headers['Content-Disposition'] = `attachment; filename="${metadata.filename}"`;

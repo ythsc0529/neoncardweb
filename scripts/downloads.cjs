@@ -12,4 +12,16 @@ function verifyDownload(directory = path.join(root, 'downloads')) {
   if (bytes[0] !== 0x4d || bytes[1] !== 0x5a) throw new Error('Not a Windows executable.');
   return { metadata, file };
 }
-module.exports = { verifyDownload };
+function renderDownloadInfo(html, metadata) {
+  const slots = [
+    [/(<a\b[^>]*\bid="windows-download"[^>]*\bhref=")[^"]*(")/, `/downloads/${metadata.filename}`],
+    [/(<span data-launcher-version>)[^<]*(<\/span>)/, metadata.version],
+    [/(<span data-launcher-size>)[^<]*(<\/span>)/, `${(metadata.size / 1024 / 1024).toFixed(2)} MiB`]
+  ];
+  for (const [pattern, value] of slots) {
+    if (!pattern.test(html)) throw new Error('Missing launcher information slot in index.html.');
+    html = html.replace(pattern, (_, before, after) => before + value + after);
+  }
+  return html;
+}
+module.exports = { verifyDownload, renderDownloadInfo };
