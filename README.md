@@ -1,0 +1,40 @@
+# 霓虹牌官方網站
+
+獨立來源倉庫：<https://github.com/ythsc0529/neoncardweb>。
+
+漫畫風靜態官網，採原生 HTML/CSS/JavaScript，沒有套件安裝步驟、玩家登入、資料庫或遊戲執行程式。遊戲及啟動器仍在各自倉庫維護，本倉庫不變更它們的登入與更新機制。
+
+## 本機開發與驗證
+
+使用 Node.js 22 以上：
+
+```powershell
+npm test
+npm run dev
+```
+
+- 桌面：<http://127.0.0.1:4175/preview/index.html>
+- 390px 手機：<http://127.0.0.1:4175/preview/index.html?mobile>
+- 先辨認使用 4175 的既有程序，再切換預覽。使用 Codex 內建瀏覽器檢查。
+
+## 下載與發布
+
+`downloads/metadata.json` 記錄版本、檔名、大小、SHA-256 和簽章狀態。將**對應且已驗證**的啟動器放在 `downloads/`，再執行 `npm run build`。安裝檔不提交 Git；建置缺檔或 SHA-256 不符時會失敗，避免發布不存在或錯誤的下載入口。
+
+部署只能使用產生的 `dist/`。它僅含官網資源、下載中繼資料與指定安裝檔，不包含來源腳本、指南、憑證、玩家資料或其他遊戲內容。`.netlify/` 與發布產物均受忽略。
+
+目前維護的是手動部署：一般 Git clone 沒有 exe，需要從官網下載目前安裝檔到 downloads/ 並核對 metadata 才能建置。`netlify.toml` **不代表已接上 Git 自動部署**；如未先安排下載檔的可信來源，不應啟用會因缺檔失敗的 Git CD。
+
+Android 使用邀請名單制封閉測試：寄信申請 → 等待開發者確認加入帳號 → 以相同帳號加入測試 → Google Play 安裝。官網不自行收集或儲存申請資料，使用郵件 App 寄送。測試資格由開發者管理。
+
+## 美術來源
+
+官網 SVG 插畫沿用霓虹牌 `js/ui/chronicleArt.js` 的原創人物造型，由本倉庫重新編排官網構圖；不包含遊戲邏輯。工作室 Logo 使用既有原圖。角色趣味台詞是官網文案，並非遊戲原始劇情台詞。
+
+若需要重新輸出插畫，必須明確提供來源：
+
+```powershell
+node scripts/import-art.cjs --source C:/path/to/neoncard-main --studio C:/path/to/StudioLauncher
+```
+
+一般預覽、建置及部署不需要原遊戲或啟動器 checkout。

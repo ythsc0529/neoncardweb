@@ -1,0 +1,11 @@
+{
+  "name": "neoncardweb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "霓虹牌獨立漫畫風官方網站",
+  "scripts": {
+    "dev": "node preview/server.cjs",
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/*.test.cjs"
+  }
+}

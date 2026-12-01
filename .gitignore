@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.netlify/
+artifacts/
+downloads/*.exe
+*.log
+.env*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+AI_GUIDE.md
