@@ -10,4 +10,10 @@ Windows 啟動器 0.1.6 修復霓虹牌背景音樂與好友對戰開房。啟�
 
 GitHub 正式 Release https://github.com/ythsc0529/StudioLauncher/releases/tag/v0.1.6 已於臺北時間 2026-12-02 22:56:59 公開完整 EXE／blockmap／latest.yml；公開前已核對精確來源提交、三資產大小與 SHA-256。
 
-正式官網部署與完整公開下載驗證於完成後補記。本次遊戲 feed 保持 2.8.14，沒有 Android 發布。
+本次遊戲 feed 保持 2.8.14，沒有 Android 發布。
+## 正式部署與驗證
+
+- 官網應用來源提交 47cd49833d3b62855c8e6263f8dab2061e64ef6f 已推送 main；Netlify production／ready 部署 6b10322fbb775f7a698f96c7，臺北時間 2026-12-02 22:59:17 發布。
+- 正式下載 https://neoncardweb.netlify.app/downloads/UptoyouStudio-Setup-0.1.6.exe 已完整下載 103027391 bytes，SHA-256 與本文件相符；Content-Type 為 application/octet-stream，Content-Disposition 為 attachment。
+- 18 個公開資源與 dist 相符，HTML 僅精確排除 Netlify 託管附註與 HUD 腳本；metadata、指南、預覽與建置來源均為 404。報告位於忽略的 artifacts/public-verification-launcher-0.1.6.json。
+- 隔離真實 electron-updater 已完整驗證 0.1.5→0.1.6 下載雜湊、必要更新阻擋與靜默安裝／重開派送；0.1.6 判定 current。原生安裝被攔截、未覆寫使用者安裝或操作真實帳號。後續文件提交不代表官網應用再次部署。
