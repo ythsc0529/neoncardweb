@@ -58,3 +58,5 @@ node scripts/import-art.cjs --source C:/path/to/neoncard-main --studio C:/path/t
 2026-12-02 啟動器下載更新至 0.1.4，新增槍林彈嶼與下載進度介面；詳見 [0.1.4 發布紀錄](docs/launcher-0.1.4-publication-2026-12-02.md)。
 
 啟動器下載更新至 0.1.5，霓虹牌從片頭起自動全螢幕，可從遊戲設定退出回啟動器；詳見 [0.1.5 發布紀錄](docs/launcher-0.1.5-publication-2026-12-02.md)。
+
+啟動器下載更新至 0.1.6，修復 Windows 背景音樂及好友房間建立；詳見 [0.1.6 發布紀錄](docs/launcher-0.1.6-publication-2026-12-02.md)。
