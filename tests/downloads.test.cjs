@@ -9,14 +9,14 @@ const { createHash } = require('node:crypto');
 const { verifyDownload } = require('../scripts/downloads.cjs');
 test('launcher size, executable signature and SHA-256 match release metadata', () => {
   const { metadata } = verifyDownload();
-  assert.equal(metadata.version, '0.1.4');
+  assert.equal(metadata.version, '0.1.5');
   assert.equal(metadata.signed, false);
 });
 test('altered installer bytes cannot be built or published', () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'neoncardweb-hash-'));
   try {
     fs.copyFileSync(path.resolve(__dirname, '../downloads/metadata.json'), path.join(directory, 'metadata.json'));
-    fs.writeFileSync(path.join(directory, 'UptoyouStudio-Setup-0.1.4.exe'), 'MZ invalid installer');
+    fs.writeFileSync(path.join(directory, 'UptoyouStudio-Setup-0.1.5.exe'), 'MZ invalid installer');
     assert.throws(() => verifyDownload(directory), /SHA-256/);
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
 });

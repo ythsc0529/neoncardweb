@@ -56,3 +56,5 @@ node scripts/import-art.cjs --source C:/path/to/neoncard-main --studio C:/path/t
 2026-12-02 已更新至含開啟時強制更新流程的啟動器 0.1.3；官網與 GitHub 更新來源皆已發布。舊版需先手動安裝本版一次，驗證範圍見 [0.1.3 發布紀錄](docs/launcher-0.1.3-publication-2026-12-02.md)。
 
 2026-12-02 啟動器下載更新至 0.1.4，新增槍林彈嶼與下載進度介面；詳見 [0.1.4 發布紀錄](docs/launcher-0.1.4-publication-2026-12-02.md)。
+
+啟動器下載更新至 0.1.5，霓虹牌從片頭起自動全螢幕，可從遊戲設定退出回啟動器；詳見 [0.1.5 發布紀錄](docs/launcher-0.1.5-publication-2026-12-02.md)。
