@@ -64,3 +64,5 @@ node scripts/import-art.cjs --source C:/path/to/neoncard-main --studio C:/path/t
 2026-12-18 官網下載已正式更新至工作室啟動器0.2.0，支援霓虹牌Windows 2.9.0 EXE及啟動前驗證／修復。官方入口、完整下載雜湊、舊資源保留與更新驗證見[0.2.0發布紀錄](docs/launcher-0.2.0-publication-2026-12-18.md)。
 
 2026-12-19 官網下載已更新至啟動器0.2.1，採1920×1080設計基準及依玩家螢幕自動縮放的16:9視窗；正式完整下載與自動更新驗證見[0.2.1發布紀錄](docs/launcher-0.2.1-publication-2026-12-19.md)。
+
+2026-12-19 官網下載已更新至啟動器0.2.2，修正遊戲下載完成後app.asar ENOENT；真正Electron完整正式遊戲下載及修復通過，見[0.2.2發布紀錄](docs/launcher-0.2.2-publication-2026-12-19.md)。
