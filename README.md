@@ -60,3 +60,5 @@ node scripts/import-art.cjs --source C:/path/to/neoncard-main --studio C:/path/t
 啟動器下載更新至 0.1.5，霓虹牌從片頭起自動全螢幕，可從遊戲設定退出回啟動器；詳見 [0.1.5 發布紀錄](docs/launcher-0.1.5-publication-2026-12-02.md)。
 
 啟動器下載更新至 0.1.6，修復 Windows 背景音樂及好友房間建立；詳見 [0.1.6 發布紀錄](docs/launcher-0.1.6-publication-2026-12-02.md)。
+
+2026-12-18 官網下載已正式更新至工作室啟動器0.2.0，支援霓虹牌Windows 2.9.0 EXE及啟動前驗證／修復。官方入口、完整下載雜湊、舊資源保留與更新驗證見[0.2.0發布紀錄](docs/launcher-0.2.0-publication-2026-12-18.md)。
