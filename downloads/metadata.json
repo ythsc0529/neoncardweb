@@ -1,9 +1,9 @@
 {
-  "version": "0.2.1",
-  "filename": "UptoyouStudio-Setup-0.2.1.exe",
+  "version": "0.2.2",
+  "filename": "UptoyouStudio-Setup-0.2.2.exe",
   "platform": "windows-x64",
-  "size": 103084566,
-  "sha256": "9aae2087ea24c2f99055b9c2b662eb3d5ceb2b560e92d1a3c1e91f9249bb0f33",
+  "size": 103084716,
+  "sha256": "8f2536323b5c6059d6deb2e0536324a3d298730cbb07f58b675371f5738ce074",
   "signed": false,
   "installerIncludesGame": false
 }
