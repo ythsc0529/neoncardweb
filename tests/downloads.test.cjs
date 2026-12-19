@@ -9,7 +9,7 @@ const { createHash } = require('node:crypto');
 const { verifyDownload } = require('../scripts/downloads.cjs');
 test('launcher size, executable signature and SHA-256 match release metadata', () => {
   const { metadata } = verifyDownload();
-  assert.equal(metadata.version, '0.2.2');
+  assert.equal(metadata.version, '0.2.3');
   assert.equal(metadata.signed, false);
 });
 test('altered installer bytes cannot be built or published', () => {
