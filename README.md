@@ -67,4 +67,6 @@ node scripts/import-art.cjs --source C:/path/to/neoncard-main --studio C:/path/t
 
 2026-12-19 官網下載已更新至啟動器0.2.2，修正遊戲下載完成後app.asar ENOENT；真正Electron完整正式遊戲下載及修復通過，見[0.2.2發布紀錄](docs/launcher-0.2.2-publication-2026-12-19.md)。
 
+2026-12-28 官網下載已更新至啟動器 0.3.0，詳見[發布紀錄](docs/launcher-0.3.0-publication-2026-12-28.md)。
+
 2026-12-20 官網下載已更新至啟動器0.2.3，新增較粗速度直條與歷史時間／速度提示；完整下載、原資源保留與真正Electron更新驗證見[0.2.3發布紀錄](docs/launcher-0.2.3-publication-2026-12-20.md)。
